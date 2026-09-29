@@ -50,10 +50,10 @@ export function Wheel({ bodies, houses, outer, lines, selection, onSelect, label
     const svg = select(svgRef.current!);
     const z = zoom<SVGSVGElement, unknown>()
       .scaleExtent([1, 4])
-      .on('zoom', (e) => gRef.current!.setAttribute('transform', e.transform.toString()));
+      .on('zoom', (e) => gRef.current?.setAttribute('transform', e.transform.toString()));
     svg.call(z);
     zRef.current = z;
-    return () => { svg.on('.zoom', null); };
+    return () => { svg.interrupt(); svg.on('.zoom', null); };
   }, []);
 
   const focusPoint = useMemo((): [number, number] | null => {
@@ -82,7 +82,16 @@ export function Wheel({ bodies, houses, outer, lines, selection, onSelect, label
     svg.transition().duration(600).call(z.transform, t);
   }, [focusPoint]);
 
-  const isSel = (s: Selection) => JSON.stringify(s) === JSON.stringify(selection);
+  const isSel = (s: Selection) => {
+    const c = selection;
+    if (!c || c.kind !== s.kind) return false;
+    switch (s.kind) {
+      case 'sign': return c.kind === 'sign' && c.id === s.id;
+      case 'house': return c.kind === 'house' && c.n === s.n;
+      case 'body': return c.kind === 'body' && c.id === s.id && c.ring === s.ring;
+      case 'aspect': return c.kind === 'aspect' && c.index === s.index;
+    }
+  };
 
   return (
     <div className="wheel">
@@ -108,6 +117,7 @@ export function Wheel({ bodies, houses, outer, lines, selection, onSelect, label
             const angle = i === 0 || i === 3 || i === 6 || i === 9;
             return (
               <g key={i} className={`house ${isSel(sel) ? 'on' : ''}`} onClick={() => onSelect(sel)}>
+                <path d={sectorPath(rAspect, Z_IN, c, c + norm(next - c), asc)} className="hit" />
                 <line x1={x0} y1={y0} x2={x1} y2={y1} className={angle ? 'angle' : ''} />
                 <text x={nx} y={ny}>{i + 1}</text>
               </g>

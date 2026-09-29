@@ -22,3 +22,4 @@
 .body .retro { font-size: 9px; fill: var(--tension); }
 .wheel-reset { position: absolute; right: 8px; top: 8px; background: var(--panel); border: 1px solid var(--line);
   border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+.house .hit { fill: transparent; stroke: none; pointer-events: all; }
