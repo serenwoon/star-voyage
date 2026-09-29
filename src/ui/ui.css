@@ -41,3 +41,4 @@ h1 { font-size: 1.6rem; margin: 20px 0 8px; }
 .aspect-list { padding-left: 18px; }
 .system { display: flex; gap: 8px; align-items: center; margin: 8px 0; }
 .learn { max-width: 760px; }
+button.link { background: none; border: 0; padding: 0; text-align: left; cursor: pointer; color: var(--text); }
