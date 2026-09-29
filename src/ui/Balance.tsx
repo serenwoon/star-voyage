@@ -13,7 +13,7 @@ export function Balance({ bodies }: { bodies: BodyPos[] }) {
           {Object.entries(b[kind]).map(([key, n]) => (
             <div className="bar-row" key={key}>
               <span>{kind === 'element' ? ELEMENT_KO[key as keyof typeof ELEMENT_KO] : MODALITY_KO[key as keyof typeof MODALITY_KO]}</span>
-              <span className={`bar ${key}`} style={{ width: `${n * 10}%` }} />
+              <span className={`bar ${key}`} style={{ width: `${Math.min(n * 10, 100)}%` }} />
               <span className="num">{n}</span>
             </div>
           ))}

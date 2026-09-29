@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { cityById, type City } from '../lib/cities';
 import type { Profile } from '../lib/store';
+import { newId } from '../lib/id';
 import { CitySearch } from './CitySearch';
 
 type Props = { initial?: Profile; submitLabel: string; onSubmit: (p: Profile) => void };
@@ -16,7 +17,7 @@ export function BirthForm({ initial, submitLabel, onSubmit }: Props) {
   function submit(e: FormEvent) {
     e.preventDefault();
     if (!ready || !city) return;
-    onSubmit({ id: initial?.id ?? crypto.randomUUID(), name: name.trim() || '이름 없음', date, time: unknown ? null : time, cityId: city.id });
+    onSubmit({ id: initial?.id ?? newId(), name: name.trim() || '이름 없음', date, time: unknown ? null : time, cityId: city.id });
   }
 
   return (

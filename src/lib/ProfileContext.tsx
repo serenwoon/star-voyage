@@ -24,19 +24,16 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
     profiles,
     current: profiles.find((p) => p.id === currentId) ?? null,
     upsert(p) {
-      const next = [...profiles.filter((x) => x.id !== p.id), p];
-      setProfiles(next); saveProfiles(next);
+      setProfiles((prev) => { const next = [...prev.filter((x) => x.id !== p.id), p]; saveProfiles(next); return next; });
       setCurrentId(p.id); saveCurrent(p.id);
     },
     add(p) {
-      const next = [...profiles.filter((x) => x.id !== p.id), p];
-      setProfiles(next); saveProfiles(next);
+      setProfiles((prev) => { const next = [...prev.filter((x) => x.id !== p.id), p]; saveProfiles(next); return next; });
     },
     select(id) { setCurrentId(id); saveCurrent(id); },
     remove(id) {
-      const next = profiles.filter((x) => x.id !== id);
-      setProfiles(next); saveProfiles(next);
-      if (currentId === id) { setCurrentId(null); saveCurrent(null); }
+      setProfiles((prev) => { const next = prev.filter((x) => x.id !== id); saveProfiles(next); return next; });
+      setCurrentId((cur) => { if (cur === id) { saveCurrent(null); return null; } return cur; });
     },
     system,
     setSystem,
