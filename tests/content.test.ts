@@ -39,3 +39,23 @@ describe('사전 데이터', () => {
     for (const t of ASPECT_TYPES) expect(ASPECTS[t].body.length).toBeGreaterThan(80);
   });
 });
+
+describe('조사 — 괄호·따옴표 꼬리', () => {
+  it('끝의 괄호 부분을 떼고 판정한다', () => {
+    expect(josa('상승궁(ASC)', '과', '와')).toBe('과');
+    expect(josa('상승궁(ASC)', '이', '가')).toBe('이');
+    expect(josa('중천(MC)', '과', '와')).toBe('과');
+  });
+  it('닫는 따옴표와 공백을 떼고 판정한다', () => {
+    expect(josa('「자아와 삶의 방향」', '과', '와')).toBe('과');
+    expect(josa('「나비」 ', '이', '가')).toBe('가');
+  });
+});
+
+describe('기호', () => {
+  it('별자리·행성·애스펙트 기호 뒤에 텍스트 표시 선택자', () => {
+    for (const id of SIGN_IDS) expect(SIGNS[id].glyph.endsWith('︎')).toBe(true);
+    for (const id of BODY_IDS) expect(PLANETS[id].glyph.endsWith('︎')).toBe(true);
+    for (const t of ASPECT_TYPES) expect(ASPECTS[t].glyph.endsWith('︎')).toBe(true);
+  });
+});

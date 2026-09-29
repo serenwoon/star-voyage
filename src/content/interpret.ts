@@ -15,7 +15,7 @@ function signSentence(body: BodyId, sign: SignId): string {
 }
 
 function houseSentence(n: number): string {
-  return `${n}하우스에 있어서 이 힘은 주로 「${HOUSES[n - 1].area}」 영역에서 쓰입니다.`;
+  return `${n}하우스에 놓여 이 힘은 주로 「${HOUSES[n - 1].area}」 영역에서 쓰입니다.`;
 }
 
 export function placementText(body: BodyId, sign: SignId, house: number | null): string[] {
@@ -38,7 +38,7 @@ export function aspectText(asp: Aspect, ctx: AspectContext): string {
   const B = POINT_NAMES[asp.b];
   const k = ASPECTS[asp.type];
   const orb = `${asp.orb.toFixed(1)}°`;
-  const meaning = `${A.theme}${josa(A.theme, '과', '와')} ${B.theme}${josa(B.theme, '이', '가')} ${k.phrase}`;
+  const meaning = `「${A.theme}」${josa(A.theme, '과', '와')} 「${B.theme}」${josa(B.theme, '이', '가')} ${k.phrase}`;
   if (ctx.mode === 'transit') {
     return `지금 하늘의 ${A.ko}${josa(A.ko, '이', '가')} 내 ${B.ko}에 ${k.ko}(${orb}) — ${meaning}`;
   }

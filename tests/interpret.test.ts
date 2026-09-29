@@ -52,3 +52,28 @@ describe('aspectText', () => {
     expect(s).toContain('민지');
   });
 });
+
+describe('문장 다듬기', () => {
+  it('애스펙트 의미 구절은 주제를 「」로 감싼다', () => {
+    const s = aspectText({ a: 'sun', b: 'moon', type: 'trine', orb: 3 }, { mode: 'natal' });
+    expect(s).toContain('「자아와 삶의 방향」과 「감정과 편안함을 찾는 방식」이 힘들이지 않고 잘 어울립니다');
+  });
+  it('상승궁이 낀 출생 애스펙트의 조사', () => {
+    const s = aspectText({ a: 'asc', b: 'mc', type: 'square', orb: 1 }, { mode: 'natal' });
+    expect(s).toContain('상승궁(ASC)과 중천(MC)이 사분');
+    expect(s).not.toContain('(와)');
+    expect(s).not.toContain('(가)');
+    const t = aspectText({ a: 'moon', b: 'asc', type: 'trine', orb: 1 }, { mode: 'natal' });
+    expect(t).toContain('달과 상승궁(ASC)이 삼분');
+  });
+  it('궁합은 nameB의 행성을 먼저 쓴다', () => {
+    const s = aspectText({ a: 'venus', b: 'mars', type: 'conjunction', orb: 1 }, { mode: 'synastry', nameA: '민지', nameB: '준호' });
+    expect(s.startsWith('준호님의 금성과 민지님의 화성')).toBe(true);
+  });
+  it('하우스 문장', () => {
+    expect(placementText('mars', 'aries', 10).join(' ')).toContain('10하우스에 놓여 이 힘은');
+  });
+  it('사자자리 style이 드러납니다와 겹치지 않는다', () => {
+    expect(placementText('sun', 'leo', null).join(' ')).not.toContain('드러내며 드러납니다');
+  });
+});
