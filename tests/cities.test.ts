@@ -17,4 +17,11 @@ describe('도시', () => {
     expect(cityById(CITIES[0].id)).toEqual(CITIES[0]);
     expect(cityById('없음')).toBeNull();
   });
+  it('표시 이름(ko)이 겹치지 않는다', () => {
+    const names = CITIES.map((c) => c.ko);
+    expect(names.length - new Set(names).size).toBe(0);
+  });
+  it('한국 도시는 모두 한글 이름이 있다', () => {
+    for (const c of CITIES.filter((x) => x.cc === 'KR')) expect(c.ko, c.id).toMatch(/[가-힣]/);
+  });
 });
