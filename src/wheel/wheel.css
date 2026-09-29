@@ -1,0 +1,24 @@
+.wheel { position: relative; width: 100%; max-width: 640px; margin: 0 auto; }
+.wheel svg { width: 100%; height: auto; display: block; touch-action: none; cursor: grab; }
+.wheel text { text-anchor: middle; dominant-baseline: central; fill: var(--text); font-size: 18px; pointer-events: none; }
+.sign path { stroke: var(--line); stroke-width: 1; fill-opacity: .18; cursor: pointer; }
+.sign.fire path { fill: var(--fire); } .sign.earth path { fill: var(--earth); }
+.sign.air path { fill: var(--air); } .sign.water path { fill: var(--water); }
+.sign.on path, .sign:hover path { fill-opacity: .45; }
+.aspect-ring { fill: none; stroke: var(--line); }
+.house line { stroke: var(--line); stroke-width: 1; }
+.house line.angle { stroke: var(--gold); stroke-width: 2; }
+.house text { font-size: 11px; fill: var(--muted); }
+.house { cursor: pointer; }
+.house.on text { fill: var(--gold); font-weight: 700; }
+.aspect { stroke-width: 1.4; cursor: pointer; opacity: .75; }
+.aspect.harmony { stroke: var(--harmony); } .aspect.tension { stroke: var(--tension); } .aspect.blend { stroke: var(--blend); }
+.aspect.on { stroke-width: 3.5; opacity: 1; }
+.body { cursor: pointer; }
+.body circle { fill: var(--panel); stroke: var(--muted); }
+.body.outer circle { stroke: var(--gold); stroke-dasharray: 3 2; }
+.body.on circle, .body:hover circle { stroke: var(--gold); stroke-width: 2.5; }
+.body .tick { stroke: var(--muted); stroke-width: .8; }
+.body .retro { font-size: 9px; fill: var(--tension); }
+.wheel-reset { position: absolute; right: 8px; top: 8px; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 6px; padding: 4px 10px; cursor: pointer; }
