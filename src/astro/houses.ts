@@ -66,8 +66,12 @@ export function housesFromRamc(ramc: number, eps: number, lat: number, system: H
   const c2 = placidusCusp(ramc, eps, lat, 2 / 3, false);
   const c3 = placidusCusp(ramc, eps, lat, 1 / 3, false);
   if ([c11, c12, c2, c3].some(Number.isNaN)) return wholeSign(asc, mc, true);
-  const half = [asc, c2, c3, norm(mc + 180), norm(c11 + 180), norm(c12 + 180)];
-  return { system: 'placidus', fallback: false, asc, mc, cusps: [...half, ...half.map((c) => norm(c + 180))] };
+  // ASC·MC는 계산값 그대로 넣는다. 180°를 두 번 돌려 되돌리면 끝자리가 달라져 MC가 9하우스로 떨어진다
+  const cusps = [
+    asc, c2, c3, norm(mc + 180), norm(c11 + 180), norm(c12 + 180),
+    norm(asc + 180), norm(c2 + 180), norm(c3 + 180), mc, c11, c12,
+  ];
+  return { system: 'placidus', fallback: false, asc, mc, cusps };
 }
 
 export function computeHouses(utc: Date, lat: number, lon: number, system: HouseSystem): Houses {

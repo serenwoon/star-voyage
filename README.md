@@ -69,7 +69,7 @@ npm install
 npm run dev
 ```
 
-`npm run dev`가 띄운 주소(기본 http://localhost:5173)를 브라우저로 연다. 시험은 `npm test`로 돌리고, 지금 116개가 통과한다. 배포용 정적 파일은 `npm run build`가 `dist/`에 만든다.
+`npm run dev`가 띄운 주소(기본 http://localhost:5173)를 브라우저로 연다. 시험은 `npm test`로 돌리고, 지금 123개가 통과한다. 배포용 정적 파일은 `npm run build`가 `dist/`에 만든다.
 
 도시 목록을 다시 만들려면 GeoNames에서 `cities15000.txt`를 받아 `node scripts/build-cities.mjs <cities15000.txt 경로>`를 돌린다. 결과는 `src/data/cities.json`에 덮어쓴다.
 

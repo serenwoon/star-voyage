@@ -67,3 +67,25 @@ describe('houseOf', () => {
     expect(houseOf(345, shifted)).toBe(12);
   });
 });
+
+describe('ASC·MC가 드는 하우스', () => {
+  const ramcs = Array.from({ length: 720 }, (_, i) => i * 0.5);
+  for (const lat of [37.57, -33.9]) {
+    it(`Placidus 위도 ${lat}: ASC는 1하우스, MC는 10하우스`, () => {
+      for (const r of ramcs) {
+        const h = housesFromRamc(r, EPS, lat, 'placidus');
+        expect(h.system).toBe('placidus');
+        expect(h.cusps[0]).toBe(h.asc);
+        expect(h.cusps[9]).toBe(h.mc);
+        expect([r, houseOf(h.mc, h.cusps)]).toEqual([r, 10]);
+        expect([r, houseOf(h.asc, h.cusps)]).toEqual([r, 1]);
+      }
+    });
+    it(`홀사인 위도 ${lat}: ASC는 늘 1하우스`, () => {
+      for (const r of ramcs) {
+        const h = housesFromRamc(r, EPS, lat, 'whole');
+        expect([r, houseOf(h.asc, h.cusps)]).toEqual([r, 1]);
+      }
+    });
+  }
+});
