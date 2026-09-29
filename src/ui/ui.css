@@ -42,3 +42,7 @@ h1 { font-size: 1.6rem; margin: 20px 0 8px; }
 .system { display: flex; gap: 8px; align-items: center; margin: 8px 0; }
 .learn { max-width: 760px; }
 button.link { background: none; border: 0; padding: 0; text-align: left; cursor: pointer; color: var(--text); }
+button.link:hover { color: var(--gold); }
+.pickers { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 8px 0 16px; }
+.pickers label { display: grid; gap: 4px; }
+.pickers select, .pickers button { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; }
