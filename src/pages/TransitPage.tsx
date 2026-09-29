@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Navigate } from 'react-router';
 import { bodyPositions } from '../astro/bodies';
 import { chartPoints, pointLon } from '../astro/chart';
@@ -22,6 +22,7 @@ export function TransitPage() {
   const { current, system } = useProfiles();
   const [when, setWhen] = useState(localNow);
   const [sel, setSel] = useState<Selection | null>(null);
+  useEffect(() => { setSel(null); }, [when, current?.id, system]);
   const natal = useMemo(() => (current ? profileChart(current, system) : null), [current, system]);
   const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
   const skyRes = useMemo(() => {
