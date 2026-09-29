@@ -29,18 +29,18 @@ export function LearnDetail() {
   let title = '';
   let sub = '';
   let paras: string[] = [];
-  if (kind === 'sign' && id in SIGNS) {
+  if (kind === 'sign' && Object.hasOwn(SIGNS, id)) {
     const s = SIGNS[id as keyof typeof SIGNS];
     title = `${s.glyph} ${s.ko}`;
     sub = `${ELEMENT_KO[ELEMENT[s.id]]} · ${MODALITY_KO[MODALITY[s.id]]} · 지배 행성 ${PLANETS[s.ruler].ko} · ${s.keywords.join('·')}`;
     paras = [s.body, `태양 ${s.ko}: ${NATAL.sun[s.id]}`, `달 ${s.ko}: ${NATAL.moon[s.id]}`, `상승궁 ${s.ko}: ${NATAL.asc[s.id]}`];
-  } else if (kind === 'planet' && id in PLANETS) {
+  } else if (kind === 'planet' && Object.hasOwn(PLANETS, id)) {
     const p = PLANETS[id as keyof typeof PLANETS];
     title = `${p.glyph} ${p.ko}`; sub = p.theme; paras = [p.body];
   } else if (kind === 'house' && HOUSES[Number(id) - 1]) {
     const h = HOUSES[Number(id) - 1];
     title = `${h.n}하우스`; sub = h.area; paras = [h.body];
-  } else if (kind === 'aspect' && id in ASPECTS) {
+  } else if (kind === 'aspect' && Object.hasOwn(ASPECTS, id)) {
     const a = ASPECTS[id as keyof typeof ASPECTS];
     title = `${a.glyph} ${a.ko} (${a.angle}°)`; sub = a.phrase; paras = [a.body];
   } else {

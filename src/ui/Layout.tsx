@@ -13,7 +13,10 @@ export function Layout() {
         </nav>
       </header>
       <main><Outlet /></main>
-      <footer className="foot">점성술 해설은 재미와 자기 성찰용입니다. 천체 위치는 astronomy-engine으로 계산합니다.</footer>
+      <footer className="foot">
+        점성술 해설은 재미와 자기 성찰용입니다. 천체 위치는 astronomy-engine으로 계산합니다.{' '}
+        도시 데이터: <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a> (CC BY 4.0), 가공
+      </footer>
     </div>
   );
 }

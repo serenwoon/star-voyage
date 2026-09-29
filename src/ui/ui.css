@@ -36,13 +36,27 @@ h1 { font-size: 1.6rem; margin: 20px 0 8px; }
 .bar.fire { background: var(--fire); } .bar.earth { background: var(--earth); } .bar.air { background: var(--air); } .bar.water { background: var(--water); }
 .placements { width: 100%; border-collapse: collapse; font-size: 14px; }
 .placements th, .placements td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--line); }
-.placements tbody tr { cursor: pointer; }
-.placements tbody tr:hover { background: var(--panel); }
+.placements tbody tr.pick { cursor: pointer; }
+.placements tbody tr.pick:hover { background: var(--panel); }
 .aspect-list { padding-left: 18px; }
 .system { display: flex; gap: 8px; align-items: center; margin: 8px 0; }
 .learn { max-width: 760px; }
 button.link { background: none; border: 0; padding: 0; text-align: left; cursor: pointer; color: var(--text); }
 button.link:hover { color: var(--gold); }
+button.link:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.split.stack { grid-template-areas: "main panel" "rest panel"; grid-template-rows: auto 1fr; row-gap: 0; }
+.split.stack > .stack-main { grid-area: main; }
+.split.stack > .stack-rest { grid-area: rest; }
+.split.stack > .panel-slot { grid-area: panel; align-self: start; position: sticky; top: 12px; }
+.panel-slot > .panel { position: static; }
+@media (max-width: 900px) {
+  .split.stack { grid-template-areas: "main" "panel" "rest"; grid-template-rows: auto; row-gap: 16px; }
+  .split.stack > .panel-slot { position: static; }
+}
+.saved-item { display: inline-flex; gap: 2px; }
+.saved .saved-item .del { color: var(--muted); font-size: 13px; }
+.error-page { padding: 24px 0; }
+.error-page button { background: var(--gold); color: #1a1a1a; border: 0; border-radius: 6px; padding: 8px 14px; font-weight: 700; cursor: pointer; }
 .pickers { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 8px 0 16px; }
 .pickers label { display: grid; gap: 4px; }
 .pickers select, .pickers button { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; }

@@ -23,3 +23,12 @@
 .wheel-reset { position: absolute; right: 8px; top: 8px; background: var(--panel); border: 1px solid var(--line);
   border-radius: 6px; padding: 4px 10px; cursor: pointer; }
 .house .hit { fill: transparent; stroke: none; pointer-events: all; }
+.axis { pointer-events: none; }
+.axis line { stroke: var(--gold); stroke-width: 2.2; }
+.axis text { font-size: 10px; font-weight: 700; fill: var(--gold); }
+.wheel [role=button]:focus { outline: none; }
+.wheel [role=button]:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.wheel .sign:focus-visible path { fill-opacity: .45; stroke: var(--gold); stroke-width: 2; }
+.wheel .house:focus-visible text { fill: var(--gold); font-weight: 700; }
+.wheel .body:focus-visible circle { stroke: var(--gold); stroke-width: 2.5; }
+.wheel .aspect:focus-visible { stroke-width: 3.5; opacity: 1; }

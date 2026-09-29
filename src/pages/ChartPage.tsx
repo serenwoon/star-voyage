@@ -8,6 +8,8 @@ import { Wheel, type Selection } from '../wheel/Wheel';
 import { DetailPanel } from '../ui/DetailPanel';
 import { Balance } from '../ui/Balance';
 import { PlacementTable } from '../ui/PlacementTable';
+import { PanelSlot } from '../ui/PanelSlot';
+import { aspectText } from '../content/interpret';
 
 const NATAL = { mode: 'natal' } as const;
 
@@ -24,8 +26,8 @@ export function ChartPage() {
   const city = cityById(current.cityId)!;
 
   return (
-    <div className="split">
-      <section>
+    <div className="split stack">
+      <section className="stack-main">
         <h1>{current.name}님의 출생 차트</h1>
         <p className="muted">{current.date} {current.time ?? '(시각 모름)'} · {city.ko}</p>
         {chart.timeStatus === 'gap' && <p className="warn">서머타임 전환으로 존재하지 않는 시각이라 전환 전 시간으로 계산했습니다.</p>}
@@ -41,10 +43,20 @@ export function ChartPage() {
           </label>
         )}
         <Wheel bodies={chart.bodies} houses={chart.houses} lines={lines} selection={sel} onSelect={setSel} label={`${current.name}님의 출생 차트`} />
+      </section>
+      <PanelSlot selection={sel}>
+        <DetailPanel chart={chart} aspects={shown} ctx={NATAL} selection={sel} />
+      </PanelSlot>
+      <section className="stack-rest">
         <Balance bodies={chart.bodies} />
         <PlacementTable chart={chart} onSelect={setSel} />
+        <h2>애스펙트 {shown.length}개</h2>
+        <ol className="aspect-list">
+          {shown.map((a, i) => (
+            <li key={i}><button type="button" className="link" onClick={() => setSel({ kind: 'aspect', index: i })}>{aspectText(a, NATAL)}</button></li>
+          ))}
+        </ol>
       </section>
-      <DetailPanel chart={chart} aspects={shown} ctx={NATAL} selection={sel} />
     </div>
   );
 }

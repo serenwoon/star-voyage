@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { loadProfiles, saveProfiles } from '../src/lib/store';
+import { clearStored, loadCurrent, loadProfiles, saveCurrent, saveProfiles } from '../src/lib/store';
 
 class MemoryStorage {
   data = new Map<string, string>();
@@ -24,5 +24,33 @@ describe('store', () => {
   it('깨진 JSON이면 빈 목록', () => {
     localStorage.setItem('sv.profiles', '{');
     expect(loadProfiles()).toEqual([]);
+  });
+  it('형식이 맞지 않는 항목은 버린다', () => {
+    const ok = { id: '1', name: '나', date: '1990-05-15', time: '07:30', cityId: '1835848' };
+    const noTime = { id: '2', name: '너', date: '1991-01-02', time: null, cityId: '1835848' };
+    localStorage.setItem('sv.profiles', JSON.stringify([
+      ok, noTime, null, 42, 'x', [],
+      { ...ok, id: 3 },
+      { ...ok, name: undefined },
+      { ...ok, cityId: 1835848 },
+      { ...ok, date: '1990-5-15' },
+      { ...ok, date: undefined },
+      { ...ok, time: '7:30' },
+      { ...ok, time: undefined },
+    ]));
+    expect(loadProfiles()).toEqual([ok, noTime]);
+  });
+  it('배열이 아니면 빈 목록', () => {
+    localStorage.setItem('sv.profiles', '{"id":"1"}');
+    expect(loadProfiles()).toEqual([]);
+  });
+  it('저장한 정보를 모두 지운다', () => {
+    saveProfiles([{ id: '1', name: '나', date: '1990-05-15', time: null, cityId: '1835848' }]);
+    saveCurrent('1');
+    clearStored();
+    expect(loadProfiles()).toEqual([]);
+    expect(loadCurrent()).toBeNull();
+    (globalThis as any).localStorage = { removeItem() { throw new Error('blocked'); } };
+    expect(() => clearStored()).not.toThrow();
   });
 });

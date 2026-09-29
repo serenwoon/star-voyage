@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, type KeyboardEvent } from 'react';
 import { select } from 'd3-selection';
 import { zoom, zoomIdentity, type ZoomBehavior } from 'd3-zoom';
 import 'd3-transition';
@@ -82,6 +82,18 @@ export function Wheel({ bodies, houses, outer, lines, selection, onSelect, label
     svg.transition().duration(600).call(z.transform, t);
   }, [focusPoint]);
 
+  // 휠의 각 요소를 키보드·화면 낭독기로도 고를 수 있게 하는 공통 속성
+  const pick = (s: Selection, name: string) => ({
+    tabIndex: 0,
+    role: 'button',
+    'aria-label': name,
+    'aria-pressed': isSel(s),
+    onClick: () => onSelect(s),
+    onKeyDown: (e: KeyboardEvent) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSelect(s); }
+    },
+  });
+
   const isSel = (s: Selection) => {
     const c = selection;
     if (!c || c.kind !== s.kind) return false;
@@ -95,13 +107,13 @@ export function Wheel({ bodies, houses, outer, lines, selection, onSelect, label
 
   return (
     <div className="wheel">
-      <svg ref={svgRef} viewBox="-320 -320 640 640" role="img" aria-label={label}>
+      <svg ref={svgRef} viewBox="-320 -320 640 640" role="group" aria-label={label}>
         <g ref={gRef}>
           {SIGN_IDS.map((id, i) => {
             const sel: Selection = { kind: 'sign', id };
             const [tx, ty] = toXY(i * 30 + 15, (Z_IN + Z_OUT) / 2, asc);
             return (
-              <g key={id} className={`sign ${ELEMENT[id]} ${isSel(sel) ? 'on' : ''}`} onClick={() => onSelect(sel)}>
+              <g key={id} className={`sign ${ELEMENT[id]} ${isSel(sel) ? 'on' : ''}`} {...pick(sel, SIGNS[id].ko)}>
                 <path d={sectorPath(Z_IN, Z_OUT, i * 30, i * 30 + 30, asc)} />
                 <text x={tx} y={ty}>{SIGNS[id].glyph}</text>
               </g>
@@ -114,12 +126,27 @@ export function Wheel({ bodies, houses, outer, lines, selection, onSelect, label
             const next = houses.cusps[(i + 1) % 12];
             const [nx, ny] = toXY(c + norm(next - c) / 2, rAspect + 14, asc);
             const sel: Selection = { kind: 'house', n: i + 1 };
-            const angle = i === 0 || i === 3 || i === 6 || i === 9;
+            // 사분면 하우스(Placidus)에서만 1·4·7·10 커스프가 곧 각도다. 홀사인 커스프는 별자리 경계일 뿐이다
+            const angle = houses.system === 'placidus' && (i === 0 || i === 3 || i === 6 || i === 9);
             return (
-              <g key={i} className={`house ${isSel(sel) ? 'on' : ''}`} onClick={() => onSelect(sel)}>
+              <g key={i} className={`house ${isSel(sel) ? 'on' : ''}`} {...pick(sel, `${i + 1}하우스`)}>
                 <path d={sectorPath(rAspect, Z_IN, c, c + norm(next - c), asc)} className="hit" />
                 <line x1={x0} y1={y0} x2={x1} y2={y1} className={angle ? 'angle' : ''} />
                 <text x={nx} y={ny}>{i + 1}</text>
+              </g>
+            );
+          })}
+          {houses && [
+            { lon: houses.asc, tag: 'ASC' }, { lon: houses.asc + 180, tag: null },
+            { lon: houses.mc, tag: 'MC' }, { lon: houses.mc + 180, tag: null },
+          ].map(({ lon, tag }, i) => {
+            const [x0, y0] = toXY(lon, rAspect, asc);
+            const [x1, y1] = toXY(lon, Z_IN, asc);
+            const [lx, ly] = toXY(lon, Z_OUT + 11, asc);
+            return (
+              <g key={`axis-${i}`} className="axis" aria-hidden="true">
+                <line x1={x0} y1={y0} x2={x1} y2={y1} />
+                {tag && <text x={lx} y={ly}>{tag}</text>}
               </g>
             );
           })}
@@ -130,7 +157,7 @@ export function Wheel({ bodies, houses, outer, lines, selection, onSelect, label
             return (
               <line key={i} x1={x0} y1={y0} x2={x1} y2={y1}
                 className={`aspect ${ASPECTS[l.type].nature} ${isSel(sel) ? 'on' : ''}`}
-                onClick={() => onSelect(sel)} />
+                {...pick(sel, `애스펙트 ${i + 1}: ${ASPECTS[l.type].ko}`)} />
             );
           })}
           {[{ list: bodies, shown: innerShown, r: rInner, ring: 'inner' as const },
@@ -140,7 +167,8 @@ export function Wheel({ bodies, houses, outer, lines, selection, onSelect, label
               const [tx, ty] = toXY(b.lon, ring === 'inner' ? rAspect : Z_IN, asc);
               const sel: Selection = { kind: 'body', id: b.id, ring };
               return (
-                <g key={`${ring}-${b.id}`} className={`body ${ring} ${isSel(sel) ? 'on' : ''}`} onClick={() => onSelect(sel)}>
+                <g key={`${ring}-${b.id}`} className={`body ${ring} ${isSel(sel) ? 'on' : ''}`}
+                  {...pick(sel, `${two ? (ring === 'inner' ? '안쪽 ' : '바깥 ') : ''}${PLANETS[b.id].ko}${b.retro && b.id !== 'node' ? ' 역행' : ''}`)}>
                   <line x1={tx} y1={ty} x2={x} y2={y} className="tick" />
                   <circle cx={x} cy={y} r={13} />
                   <text x={x} y={y}>{PLANETS[b.id].glyph}</text>

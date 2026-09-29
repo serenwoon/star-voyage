@@ -9,7 +9,7 @@ import { Wheel, type Selection } from '../wheel/Wheel';
 const NATAL = { mode: 'natal' } as const;
 
 export function HomePage() {
-  const { upsert, profiles, select } = useProfiles();
+  const { upsert, profiles, select, remove } = useProfiles();
   const nav = useNavigate();
   const [sel, setSel] = useState<Selection | null>(null);
   const example = useMemo(() => computeChart({ date: '2000-01-01', time: '12:00', lat: 37.5665, lon: 126.978, tz: 'Asia/Seoul', system: 'placidus' }), []);
@@ -25,7 +25,13 @@ export function HomePage() {
         {profiles.length > 0 && (
           <div className="saved">
             <h3>저장한 차트</h3>
-            {profiles.map((p) => <button key={p.id} type="button" onClick={() => { select(p.id); nav('/chart'); }}>{p.name}</button>)}
+            {profiles.map((p) => (
+              <span key={p.id} className="saved-item">
+                <button type="button" onClick={() => { select(p.id); nav('/chart'); }}>{p.name}</button>
+                <button type="button" className="del" aria-label={`${p.name}님의 출생 정보 삭제`}
+                  onClick={() => { if (window.confirm(`${p.name}님의 출생 정보를 이 브라우저에서 지울까요?`)) remove(p.id); }}>삭제</button>
+              </span>
+            ))}
           </div>
         )}
       </section>
